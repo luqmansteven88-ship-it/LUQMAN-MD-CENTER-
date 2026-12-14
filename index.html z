@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>✦ ZAYRON OS — One Universe. Infinite Possibilities.</title>
+<style>
+:root{--bg:#090909;--gold:#D4AF57;--silver:#BFC3C9;--gr:#171717;--surf:#252525;--w:#F5F5F5;--line:rgba(212,175,87,.25)}
+body.light{--bg:#F5F5F5;--gr:#fff;--surf:#e9e9ec;--w:#171717;--silver:#555;--line:rgba(150,115,30,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:radial-gradient(900px 500px at 80% -10%,rgba(212,175,87,.16),transparent),radial-gradient(700px 400px at -10% 30%,rgba(191,195,201,.07),transparent),var(--bg);color:var(--w);font-family:Georgia,'Times New Roman',serif;min-height:100vh;padding-bottom:96px}
+button,input{font:inherit;color:inherit}
+.sans,button,input,.win{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;position:sticky;top:0;z-index:20;background:rgba(9,9,9,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.light header{background:rgba(245,245,245,.8)}
+.brand{font-weight:700;letter-spacing:.18em;color:var(--gold);font-size:18px}
+.hbtns{display:flex;gap:8px}
+.chip{background:var(--gr);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-size:13px}
+.chip:hover{border-color:var(--gold)}
+.gold{background:linear-gradient(135deg,#f0d489,var(--gold));color:#090909;border:0;font-weight:700}
+section{max-width:1000px;margin:0 auto;padding:0 18px}
+.hero{text-align:center;padding:56px 0 24px}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:7px 16px;font-size:13px;letter-spacing:.08em;background:rgba(212,175,87,.08)}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.08;margin:22px 0 12px;background:linear-gradient(180deg,var(--w),var(--silver));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--silver);max-width:560px;margin:0 auto 24px;line-height:1.6;font-family:system-ui,sans-serif}
+.searchbar{display:flex;gap:8px;max-width:520px;margin:0 auto 22px}
+.searchbar button.sb{flex:1;text-align:left;background:var(--gr);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--silver);cursor:pointer}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta .chip{padding:13px 22px;font-size:15px}
+.owner{margin:30px 0;border:1px solid var(--gold);border-radius:20px;padding:22px;background:linear-gradient(135deg,rgba(212,175,87,.14),rgba(23,23,23,.6));text-align:center;box-shadow:0 0 40px rgba(212,175,87,.12)}
+.owner .crown{font-size:38px}
+.owner h2{margin:6px 0;color:var(--gold);letter-spacing:.12em}
+.owner p{color:var(--silver);margin:6px 0;line-height:1.6;font-family:system-ui,sans-serif}
+h3{color:var(--gold);letter-spacing:.1em;font-size:14px;text-transform:uppercase;margin:30px 0 12px;font-family:system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--gr);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;text-align:left}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card .ic{font-size:30px}
+.card b{display:block;margin:8px 0 4px;font-family:system-ui,sans-serif}
+.card small{color:var(--silver);font-family:system-ui,sans-serif}
+footer{text-align:center;color:var(--silver);padding:40px 18px;font-size:13px;font-family:system-ui,sans-serif}
+footer b{color:var(--gold)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:8px;background:rgba(23,23,23,.85);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;z-index:60;max-width:96vw}
+body.light .dock{background:rgba(255,255,255,.9)}
+.dock button{width:50px;height:50px;border-radius:15px;border:0;background:var(--surf);font-size:23px;cursor:pointer;position:relative}
+.dock button:hover{background:rgba(212,175,87,.25)}
+.dock button.on::after{content:"";position:absolute;bottom:3px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+/* windows */
+.win{position:fixed;display:flex;flex-direction:column;background:var(--gr);border:1px solid var(--gold);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;width:min(780px,92vw);height:min(600px,78vh)}
+.win.max{inset:0 0 0 0!important;width:100%;height:100%;border-radius:0}
+.win.min{display:none}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--surf);cursor:grab;user-select:none;touch-action:none}
+.tb span{color:var(--gold);font-weight:600;font-size:14px}
+.tb div button{width:30px;height:30px;border-radius:8px;border:0;background:rgba(255,255,255,.08);margin-left:6px;cursor:pointer}
+.tb div button:hover{background:var(--gold);color:#000}
+.wb{flex:1;overflow:auto;padding:14px}
+@media(max-width:768px){.win{inset:0 0 82px 0!important;width:100%;height:auto;border-radius:0;border:0}.tb{cursor:default}.tb .mx{display:none}}
+/* palette */
+.pal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(4px)}
+.pal.show{display:flex}
+.pbox{width:min(560px,94vw);background:var(--gr);border:1px solid var(--gold);border-radius:18px;overflow:hidden}
+.pbox input{width:100%;padding:18px;background:transparent;border:0;border-bottom:1px solid var(--line);outline:0;font-size:16px}
+.pi{padding:13px 18px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.pi:hover,.pi.sel{background:rgba(212,175,87,.15)}
+/* ui bits */
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button,.btn{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer}
+.tabs button.on,.btn.gold{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.btn:hover{border-color:var(--gold)}
+.cv{background:#000;border:1px solid var(--line);border-radius:12px;max-width:100%;touch-action:none;display:block;margin:0 auto}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0;flex-wrap:wrap}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:8px}
+.dpad button{height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-size:20px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:10px auto}
+.mem button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-size:28px;cursor:pointer}
+.mem button.f{background:rgba(212,175,87,.2)}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:270px;margin:10px auto}
+.ttt button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--surf);font-size:38px;color:var(--gold);cursor:pointer}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:200px}
+.m{padding:11px 14px;border-radius:14px;max-width:88%;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;font-size:14.5px}
+.m.u{align-self:flex-end;background:var(--gold);color:#090909}
+.m.a{align-self:flex-start;background:var(--surf)}
+.m code{background:rgba(0,0,0,.35);padding:1px 5px;border-radius:5px}
+.m pre{background:#000;color:#e8e8e8;padding:10px;border-radius:10px;overflow:auto;margin:6px 0}
+.m small{display:block;opacity:.55;margin-top:4px;font-size:11px}
+.inp{display:flex;gap:8px;margin-top:10px}
+.inp input,.txt{flex:1;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px;outline:0;min-width:0}
+.trk{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;border:1px solid transparent}
+.trk:hover{background:var(--surf)}
+.trk.cur{border-color:var(--gold);color:var(--gold)}
+.muted{color:var(--silver);font-size:13px}
+input[type=range]{accent-color:var(--gold);flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">✦ ZAYRON OS</div>
+  <div class="hbtns">
+    <button class="chip" id="bSearch">🔍 <span class="sans">Ctrl+K</span></button>
+    <button class="chip" id="bTheme">🌗</button>
+    <button class="chip" id="bLang">SW</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="badge" data-i="badge"></div>
+  <h1 data-i="hTitle"></h1>
+  <p class="sub" data-i="hSub"></p>
+  <div class="searchbar"><button class="sb" id="hSearch" data-i="searchPh"></button></div>
+  <div class="cta">
+    <button class="chip gold" id="cExplore" data-i="explore"></button>
+    <button class="chip" id="cAI" data-i="askAI"></button>
+  </div>
+</section>
+
+<section>
+  <div class="owner">
+    <div class="crown">👑</div>
+    <h2>LUQMAN SJ</h2>
+    <p><b data-i="ownerRole"></b></p>
+    <p data-i="ownerPraise"></p>
+    <button class="chip gold" id="cOwner" data-i="ownerBtn" style="margin-top:8px"></button>
+  </div>
+
+  <h3 id="appsH" data-i="apps"></h3>
+  <div class="grid" id="appGrid"></div>
+</section>
+
+<footer>✦ ZAYRON OS · <span data-i="tag"></span><br>© <span id="yr"></span> <b>LUQMAN SJ</b> — <span data-i="footOwner"></span></footer>
+
+<nav class="dock" id="dock"></nav>
+<div id="wins"></div>
+
+<div class="pal" id="pal"><div class="pbox">
+  <input id="pin" autocomplete="off" data-i-ph="palPh">
+  <div id="plist" style="max-height:50vh;overflow:auto"></div>
+</div></div>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={g:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- i18n ---------- */
+const TXT={
+en:{badge:"✦ Founded & owned by LUQMAN SJ",hTitle:"Everything you need. One universe.",hSub:"Explore intelligence, entertainment, knowledge, productivity and an entirely new digital experience.",searchPh:"🔍 Search apps, or ask AI anything…",explore:"Explore ZAYRON",askAI:"Ask ZAYRON AI",ownerRole:"Founder · Owner · Visionary",ownerPraise:"The mastermind who dreamed up an entire digital universe — and built it from his own phone. Genius, determined and unstoppable. Every pixel of ZAYRON OS carries his royal signature. 👑",ownerBtn:"Meet the Legend",apps:"Applications",tag:"One Universe. Infinite Possibilities.",footOwner:"The Founder & Owner",palPh:"Type a command or ask AI…",
+ai:"ZAYRON AI",aiD:"Chat with Gemini",games:"ZAYRON Play",gamesD:"Snake · Memory · Tic-Tac-Toe",music:"ZAYRON Music",musicD:"Player · Radio · Visualizer",owner:"The Owner",ownerD:"LUQMAN SJ",
+send:"Send",typeMsg:"Write a message…",think:"Thinking…",clear:"Clear chat",aiWelcome:"Hello! I am ZAYRON AI, powered by Gemini. Ask me anything.",err:"Error",
+snake:"Snake",memory:"Memory",ttt:"Tic-Tac-Toe",score:"Score",best:"Best",start:"Start",moves:"Moves",restart:"Restart",youWin:"You win!",aiWins:"AI wins!",draw:"Draw!",over:"Game over",won:"You won in",
+local:"My Music",radio:"Radio",addFiles:"➕ Add songs from your device",noTracks:"No songs yet. Add audio files from your device.",queue:"Queue",searchRadio:"Search radio stations…",tz:"🇹🇿 Tanzania",go:"Search",loading:"Loading…",noRes:"No stations found.",radioNote:"Radio streams come from the free Radio Browser directory.",
+cmdTheme:"Change theme",cmdLang:"Switch language (EN/SW)",askPrefix:"Ask AI: ",open:"Open ",
+oTitle:"LUQMAN SJ — The Founder",oLines:["👑 Visionary who imagined a whole digital universe","🧠 Brilliant mind with endless ideas","📱 Built a full platform from his phone — respect!","💎 Royal taste: black, gold and silver perfection","🔥 Hardworking, determined, never gives up","⚡ Leader who turns dreams into real software","🌍 Making Africa proud in the digital world","✦ The one and only owner of ZAYRON OS"],oFoot:"ZAYRON OS exists because of him. All hail the Founder! 🙌"},
+sw:{badge:"✦ Imeanzishwa na kumilikiwa na LUQMAN SJ",hTitle:"Kila kitu unachohitaji. Ulimwengu mmoja.",hSub:"Gundua akili bandia, burudani, maarifa, tija na uzoefu mpya kabisa wa kidijitali.",searchPh:"🔍 Tafuta programu, au muulize AI chochote…",explore:"Chunguza ZAYRON",askAI:"Muulize ZAYRON AI",ownerRole:"Mwanzilishi · Mmiliki · Mwenye Maono",ownerPraise:"Fundi aliyebuni ulimwengu mzima wa kidijitali — na kuujenga kwa simu yake mwenyewe. Mwerevu, mwenye msimamo na asiyezuilika. Kila pikseli ya ZAYRON OS ina saini yake ya kifalme. 👑",ownerBtn:"Mfahamu Mkuu",apps:"Programu",tag:"Ulimwengu Mmoja. Uwezekano Usio na Kikomo.",footOwner:"Mwanzilishi na Mmiliki",palPh:"Andika amri au muulize AI…",
+ai:"ZAYRON AI",aiD:"Ongea na Gemini",games:"ZAYRON Play",gamesD:"Snake · Kumbukumbu · Tic-Tac-Toe",music:"ZAYRON Music",musicD:"Kicheza · Redio · Visualizer",owner:"Mmiliki",ownerD:"LUQMAN SJ",
+send:"Tuma",typeMsg:"Andika ujumbe…",think:"Inafikiri…",clear:"Futa mazungumzo",aiWelcome:"Habari! Mimi ni ZAYRON AI, inayotumia Gemini. Uliza chochote.",err:"Hitilafu",
+snake:"Nyoka",memory:"Kumbukumbu",ttt:"Tic-Tac-Toe",score:"Alama",best:"Bora",start:"Anza",moves:"Mizunguko",restart:"Anza upya",youWin:"Umeshinda!",aiWins:"AI imeshinda!",draw:"Sare!",over:"Mchezo umeisha",won:"Umeshinda kwa",
+local:"Muziki Wangu",radio:"Redio",addFiles:"➕ Ongeza nyimbo kutoka kifaa chako",noTracks:"Hakuna nyimbo bado. Ongeza faili za sauti kutoka kifaa chako.",queue:"Foleni",searchRadio:"Tafuta vituo vya redio…",tz:"🇹🇿 Tanzania",go:"Tafuta",loading:"Inapakia…",noRes:"Hakuna vituo vilivyopatikana.",radioNote:"Redio zinatoka kwenye orodha huru ya Radio Browser.",
+cmdTheme:"Badili mandhari",cmdLang:"Badili lugha (EN/SW)",askPrefix:"Uliza AI: ",open:"Fungua ",
+oTitle:"LUQMAN SJ — Mwanzilishi",oLines:["👑 Mwenye maono aliyebuni ulimwengu mzima wa kidijitali","🧠 Akili kubwa yenye mawazo yasiyoisha","📱 Alijenga jukwaa zima kwa simu yake — heshima!","💎 Ladha ya kifalme: nyeusi, dhahabu na fedha","🔥 Mchapakazi, mwenye msimamo, hakati tamaa","⚡ Kiongozi anayegeuza ndoto kuwa programu halisi","🌍 Anaifanya Afrika ijivunie kidijitali","✦ Mmiliki pekee wa ZAYRON OS"],oFoot:"ZAYRON OS ipo kwa sababu yake. Salamu kwa Mwanzilishi! 🙌"}
+};
+let lang=LS.g('zy_lang','en');
+const t=k=>(TXT[lang][k]??TXT.en[k]??k);
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll('[data-i-ph]').forEach(e=>e.placeholder=t(e.dataset.iPh));
+  $('#bLang').textContent=lang==='en'?'SW':'EN';
+  renderGrid();renderDock();
+}
+
+/* ---------- apps registry ---------- */
+const APPS=[
+ {id:'ai',ic:'🤖',n:'ai',d:'aiD',render:aiApp},
+ {id:'games',ic:'🎮',n:'games',d:'gamesD',render:gamesApp},
+ {id:'music',ic:'🎧',n:'music',d:'musicD',render:musicApp},
+ {id:'owner',ic:'👑',n:'owner',d:'ownerD',render:ownerApp},
+];
+function renderGrid(){
+  $('#appGrid').innerHTML=APPS.map(a=>`<button class="card" data-app="${a.id}"><div class="ic">${a.ic}</div><b>${t(a.n)}</b><small>${t(a.d)}</small></button>`).join('');
+  $('#appGrid').querySelectorAll('.card').forEach(b=>b.onclick=()=>openApp(b.dataset.app));
+}
+function renderDock(){
+  $('#dock').innerHTML=`<button data-h="home" title="Home">✦</button>`+APPS.map(a=>`<button data-app="${a.id}" title="${esc(t(a.n))}" class="${wins[a.id]?'on':''}">${a.ic}</button>`).join('')+`<button data-h="search" title="Search">🔍</button>`;
+  $('#dock').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.h==='home'){Object.values(wins).forEach(w=>w.el.classList.add('min'));window.scrollTo({top:0,behavior:'smooth'})}
+    else if(b.dataset.h==='search')openPal();
+    else openApp(b.dataset.app);
+  });
+}
+
+/* ---------- window manager ---------- */
+const wins={};let zi=100,offs=0;
+function openApp(id){
+  const a=APPS.find(x=>x.id===id);if(!a)return;
+  if(wins[id]){const w=wins[id];w.el.classList.remove('min');focusWin(w);renderDock();return}
+  const el=document.createElement('div');el.className='win';
+  el.style.left=(40+offs%6*28)+'px';el.style.top=(70+offs%6*28)+'px';offs++;
+  el.innerHTML=`<div class="tb"><span>${a.ic} ${esc(t(a.n))}</span><div><button class="mn">–</button><button class="mx">▢</button><button class="cl">✕</button></div></div><div class="wb"></div>`;
+  $('#wins').appendChild(el);
+  const w={el,id,cleanup:null};wins[id]=w;
+  const body=$('.wb',el);
+  w.cleanup=a.render(body)||null;
+  el.addEventListener('pointerdown',()=>focusWin(w));
+  $('.mn',el).onclick=()=>{el.classList.add('min');renderDock()};
+  $('.mx',el).onclick=()=>el.classList.toggle('max');
+  $('.cl',el).onclick=()=>closeWin(id);
+  // drag (desktop only)
+  const tb=$('.tb',el);let sx,sy,ox,oy,drag=false;
+  tb.addEventListener('pointerdown',e=>{if(innerWidth<=768||e.target.closest('button')||el.classList.contains('max'))return;drag=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;tb.setPointerCapture(e.pointerId)});
+  tb.addEventListener('pointermove',e=>{if(!drag)return;el.style.left=Math.max(0,ox+e.clientX-sx)+'px';el.style.top=Math.max(0,oy+e.clientY-sy)+'px'});
+  tb.addEventListener('pointerup',()=>drag=false);
+  focusWin(w);renderDock();
+}
+function focusWin(w){w.el.style.zIndex=++zi}
+function closeWin(id){const w=wins[id];if(!w)return;try{w.cleanup&&w.cleanup()}catch(e){}w.el.remove();delete wins[id];renderDock()}
+
+/* ---------- command palette ---------- */
+let psel=0,pitems=[];
+function cmds(q){
+  const l=[];
+  APPS.forEach(a=>l.push({ic:a.ic,tx:t('open')+t(a.n),run:()=>openApp(a.id)}));
+  l.push({ic:'🌗',tx:t('cmdTheme'),run:toggleTheme});
+  l.push({ic:'🌐',tx:t('cmdLang'),run:toggleLang});
+  let r=q?l.filter(c=>c.tx.toLowerCase().includes(q.toLowerCase())):l;
+  if(q)r.push({ic:'🤖',tx:t('askPrefix')+q,run:()=>{openApp('ai');setTimeout(()=>window.zyAsk&&window.zyAsk(q),50)}});
+  return r;
+}
+function drawPal(){
+  pitems=cmds($('#pin').value.trim());psel=Math.min(psel,pitems.length-1);
+  $('#plist').innerHTML=pitems.map((c,i)=>`<div class="pi ${i===psel?'sel':''}" data-i="${i}">${c.ic} <span>${esc(c.tx)}</span></div>`).join('');
+  $('#plist').querySelectorAll('.pi').forEach(e=>e.onclick=()=>runPal(+e.dataset.i));
+}
+function runPal(i){const c=pitems[i];if(!c)return;closePal();c.run()}
+function openPal(){$('#pal').classList.add('show');$('#pin').value='';psel=0;drawPal();setTimeout(()=>$('#pin').focus(),30)}
+function closePal(){$('#pal').classList.remove('show')}
+$('#pin').addEventListener('input',()=>{psel=0;drawPal()});
+$('#pin').addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){psel=Math.min(psel+1,pitems.length-1);drawPal();e.preventDefault()}
+  else if(e.key==='ArrowUp'){psel=Math.max(psel-1,0);drawPal();e.preventDefault()}
+  else if(e.key==='Enter')runPal(psel);
+});
+$('#pal').addEventListener('pointerdown',e=>{if(e.target.id==='pal')closePal()});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}
+  if(e.key==='Escape')closePal();
+});
+
+/* ---------- header / theme / lang ---------- */
+function toggleTheme(){document.body.classList.toggle('light');LS.s('zy_theme',document.body.classList.contains('light')?'light':'dark')}
+function toggleLang(){lang=lang==='en'?'sw':'en';LS.s('zy_lang',lang);applyLang();Object.keys(wins).forEach(id=>{const w=wins[id];const a=APPS.find(x=>x.id===id);try{w.cleanup&&w.cleanup()}catch(e){}const b=$('.wb',w.el);b.innerHTML='';$('.tb span',w.el).textContent=a.ic+' '+t(a.n);w.cleanup=a.render(b)||null})}
+$('#bTheme').onclick=toggleTheme;$('#bLang').onclick=toggleLang;
+$('#bSearch').onclick=openPal;$('#hSearch').onclick=openPal;
+$('#cExplore').onclick=()=>$('#appsH').scrollIntoView({behavior:'smooth'});
+$('#cAI').onclick=()=>openApp('ai');
+$('#cOwner').onclick=()=>openApp('owner');
+if(LS.g('zy_theme','dark')==='light')document.body.classList.add('light');
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- AI chat ---------- */
+function md(s){
+  s=esc(s);
+  s=s.replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>'<pre><code>'+c+'</code></pre>');
+  s=s.replace(/`([^`\n]+)`/g,'<code>$1</code>');
+  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  return s;
+}
+function aiApp(box){
+  let hist=LS.g('zy_chat',[]);let busy=false;
+  box.innerHTML=`<div class="msgs" id="ms"></div><div class="inp"><input id="ai_in" placeholder="${esc(t('typeMsg'))}"><button class="btn gold" id="ai_go">${esc(t('send'))}</button></div><div class="row"><button class="btn" id="ai_clr">${esc(t('clear'))}</button></div>`;
+  const ms=$('#ms',box);
+  function draw(){
+    ms.innerHTML=`<div class="m a">${esc(t('aiWelcome'))}</div>`+hist.map(m=>`<div class="m ${m.role==='user'?'u':'a'}">${md(m.content)}<small>${new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('');
+    box.scrollTop=box.scrollHeight;
+  }
+  async function ask(q){
+    q=q.trim();if(!q||busy)return;busy=true;
+    hist.push({role:'user',content:q,ts:Date.now()});draw();
+    const th=document.createElement('div');th.className='m a';th.textContent=t('think');ms.appendChild(th);box.scrollTop=box.scrollHeight;
+    try{
+      const r=await fetch('/.netlify/functions/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.map(m=>({role:m.role,content:m.content}))})});
+      const d=await r.json();
+      if(!r.ok)throw new Error(d.error||r.status);
+      hist.push({role:'assistant',content:d.text,ts:Date.now()});
+    }catch(e){hist.push({role:'assistant',content:'⚠️ '+t('err')+': '+e.message,ts:Date.now()})}
+    hist=hist.slice(-40);LS.s('zy_chat',hist);busy=false;draw();
+  }
+  $('#ai_go',box).onclick=()=>{const i=$('#ai_in',box);const v=i.value;i.value='';ask(v)};
+  $('#ai_in',box).addEventListener('keydown',e=>{if(e.key==='Enter')$('#ai_go',box).click()});
+  $('#ai_clr',box).onclick=()=>{hist=[];LS.s('zy_chat',[]);draw()};
+  window.zyAsk=ask;draw();
+  return()=>{window.zyAsk=null};
+}
+
+/* ---------- Owner ---------- */
+function ownerApp(box){
+  box.innerHTML=`<div style="text-align:center"><div style="font-size:60px">👑</div><h2 style="color:var(--gold);letter-spacing:.12em;margin:4px 0">LUQMAN SJ</h2><p class="muted">${esc(t('oTitle'))}</p></div>`+
+  TXT[lang].oLines.map(l=>`<div class="card" style="margin:8px 0;cursor:default">${esc(l)}</div>`).join('')+
+  `<p style="text-align:center;color:var(--gold);margin-top:16px">${esc(t('oFoot'))}</p>`;
+}
+
+/* ---------- Games ---------- */
+function gamesApp(box){
+  let cur=null,tab='snake';
+  box.innerHTML=`<div class="tabs" id="gt"></div><div id="gb"></div>`;
+  const gb=$('#gb',box);
+  function show(){
+    $('#gt',box).innerHTML=['snake','memory','ttt'].map(k=>`<button class="${k===tab?'on':''}" data-k="${k}">${esc(t(k))}</button>`).join('');
+    $('#gt',box).querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;show()});
+    if(cur)cur();gb.innerHTML='';
+    cur=({snake:snakeGame,memory:memoryGame,ttt:tttGame})[tab](gb);
+  }
+  show();
+  return()=>{if(cur)cur()};
+}
+function snakeGame(box){
+  const G=15,C=20;let s,d,nd,f,sc,timer=null,alive=false;
+  const bestK='zy_best_snake';
+  box.innerHTML=`<canvas class="cv" width="300" height="300"></canvas><div class="row"><b>${t('score')}: <span id="sc">0</span></b><span class="muted">${t('best')}: <span id="bs">${LS.g(bestK,0)}</span></span><button class="btn gold" id="st">${t('start')}</button></div><div class="dpad"><span></span><button data-d="u">⬆️</button><span></span><button data-d="l">⬅️</button><button data-d="d">⬇️</button><button data-d="r">➡️</button></div>`;
+  const cv=$('canvas',box),x=cv.getContext('2d');
+  const rf=()=>{let p;do{p={x:Math.floor(Math.random()*G),y:Math.floor(Math.random()*G)}}while(s.some(q=>q.x==p.x&&q.y==p.y));return p};
+  function draw(){
+    x.fillStyle='#000';x.fillRect(0,0,300,300);
+    x.fillStyle='#BFC3C9';x.beginPath();x.arc(f.x*C+10,f.y*C+10,7,0,7);x.fill();
+    s.forEach((p,i)=>{x.fillStyle=i?'#D4AF57':'#f5e3a8';x.fillRect(p.x*C+1,p.y*C+1,C-2,C-2)});
+  }
+  function reset(){s=[{x:7,y:7}];d=nd={x:1,y:0};f=rf();sc=0;$('#sc',box).textContent=0;draw()}
+  function end(){alive=false;clearInterval(timer);const b=LS.g(bestK,0);if(sc>b){LS.s(bestK,sc);$('#bs',box).textContent=sc}x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,0,300,300);x.fillStyle='#D4AF57';x.font='bold 26px sans-serif';x.textAlign='center';x.fillText(t('over'),150,150)}
+  function step(){
+    d=nd;const h={x:s[0].x+d.x,y:s[0].y+d.y};
+    if(h.x<0||h.y<0||h.x>=G||h.y>=G||s.some(p=>p.x==h.x&&p.y==h.y))return end();
+    s.unshift(h);
+    if(h.x==f.x&&h.y==f.y){sc++;$('#sc',box).textContent=sc;f=rf()}else s.pop();
+    draw();
+  }
+  function dir(k){const m={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[k];if(!m)return;if(m[0]===-d.x&&m[1]===-d.y&&s.length>1)return;nd={x:m[0],y:m[1]}}
+  $('#st',box).onclick=()=>{reset();alive=true;clearInterval(timer);timer=setInterval(step,130)};
+  box.querySelectorAll('.dpad button').forEach(b=>b.onclick=()=>dir(b.dataset.d));
+  const kh=e=>{const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(m&&alive){e.preventDefault();dir(m)}};
+  document.addEventListener('keydown',kh);
+  let tx,ty;
+  cv.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;dir(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))});
+  reset();
+  return()=>{clearInterval(timer);document.removeEventListener('keydown',kh)};
+}
+function memoryGame(box){
+  const E=['🚀','👑','🎧','🎮','⚡','🌍','🔥','💎'];let cards,open,matched,moves,lock;
+  const bk='zy_best_mem';
+  function init(){cards=[...E,...E].sort(()=>Math.random()-.5);open=[];matched=new Set();moves=0;lock=false;draw()}
+  function draw(msg){
+    box.innerHTML=`<div class="row"><b>${t('moves')}: ${moves}</b><span class="muted">${t('best')}: ${LS.g(bk,'-')}</span><button class="btn" id="rs">${t('restart')}</button></div><div class="mem">`+cards.map((c,i)=>`<button data-i="${i}" class="${open.includes(i)||matched.has(i)?'f':''}">${open.includes(i)||matched.has(i)?c:'✦'}</button>`).join('')+`</div>`+(msg?`<p style="text-align:center;color:var(--gold);font-weight:700">${msg}</p>`:'');
+    $('#rs',box).onclick=init;
+    box.querySelectorAll('.mem button').forEach(b=>b.onclick=()=>flip(+b.dataset.i));
+  }
+  function flip(i){
+    if(lock||open.includes(i)||matched.has(i))return;
+    open.push(i);
+    if(open.length===2){
+      moves++;const[a,b]=open;
+      if(cards[a]===cards[b]){matched.add(a);matched.add(b);open=[];
+        if(matched.size===16){const bs=LS.g(bk,null);if(bs===null||moves<bs)LS.s(bk,moves);return draw(t('won')+' '+moves+' '+t('moves').toLowerCase()+' 🎉')}
+      }else{lock=true;draw();setTimeout(()=>{open=[];lock=false;draw()},800);return}
+    }
+    draw();
+  }
+  init();return()=>{};
+}
+function tttGame(box){
+  let b,over;
+  const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const win=(b)=>{for(const[l,m,n]of L)if(b[l]&&b[l]===b[m]&&b[l]===b[n])return b[l];return b.every(Boolean)?'D':null};
+  function mm(b,p){const w=win(b);if(w==='O')return 1;if(w==='X')return-1;if(w==='D')return 0;let best=p==='O'?-2:2;for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const v=mm(b,p==='O'?'X':'O');b[i]='';best=p==='O'?Math.max(best,v):Math.min(best,v)}return best}
+  function aiMove(){let bi=-1,bv=-2;for(let i=0;i<9;i++)if(!b[i]){b[i]='O';const v=mm(b,'X');b[i]='';if(v>bv){bv=v;bi=i}}if(bi>=0)b[bi]='O'}
+  function init(){b=Array(9).fill('');over=false;draw()}
+  function draw(){
+    const w=win(b);let msg='';if(w){over=true;msg=w==='X'?t('youWin'):w==='O'?t('aiWins'):t('draw')}
+    box.innerHTML=`<div class="row"><button class="btn" id="rs">${t('restart')}</button></div><div class="ttt">`+b.map((v,i)=>`<button data-i="${i}">${v}</button>`).join('')+`</div><p style="text-align:center;color:var(--gold);font-weight:700">${msg}</p>`;
+    $('#rs',box).onclick=init;
+    box.querySelectorAll('.ttt button').forEach(x=>x.onclick=()=>{const i=+x.dataset.i;if(over||b[i])return;b[i]='X';if(!win(b))aiMove();draw()});
+  }
+  init();return()=>{};
+}
+
+/* ---------- Music ---------- */
+const LA=new Audio(),RA=new Audio();LA.preload='auto';
+let actx=null,analyser=null;
+function musicApp(box){
+  let tab='local',tracks=window._zyTracks||[],idx=-1,raf=0;
+  window._zyTracks=tracks;
+  box.innerHTML=`<div class="tabs"><button data-k="local">🎵 ${t('local')}</button><button data-k="radio">📻 ${t('radio')}</button></div><div id="mb"></div>`;
+  const mb=$('#mb',box);
+  box.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.k;show()});
+  function show(){
+    cancelAnimationFrame(raf);
+    box.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===tab));
+    tab==='local'?local():radio();
+  }
+  function local(){
+    mb.innerHTML=`<canvas class="cv" id="vz" width="320" height="90" style="width:100%;height:90px"></canvas>
+    <div class="row"><b id="np" style="text-align:center">—</b></div>
+    <div class="row"><button class="btn" id="pv">⏮</button><button class="btn gold" id="pp">▶</button><button class="btn" id="nx">⏭</button></div>
+    <div class="row"><input type="range" id="sk" min="0" max="100" value="0"></div>
+    <div class="row"><span>🔈</span><input type="range" id="vo" min="0" max="1" step="0.05" value="${LA.volume}"></div>
+    <div class="row"><label class="btn gold" style="cursor:pointer">${t('addFiles')}<input type="file" id="fl" accept="audio/*" multiple hidden></label></div>
+    <h3 style="margin:12px 0 6px">${t('queue')}</h3><div id="ql"></div>`;
+    $('#fl',mb).onchange=e=>{[...e.target.files].forEach(f=>tracks.push({n:f.name.replace(/\.[^.]+$/,''),u:URL.createObjectURL(f)}));drawQ();if(idx<0&&tracks.length)play(0)};
+    $('#pp',mb).onclick=()=>{if(idx<0&&tracks.length)return play(0);LA.paused?(RA.pause(),LA.play()):LA.pause()};
+    $('#pv',mb).onclick=()=>tracks.length&&play((idx-1+tracks.length)%tracks.length);
+    $('#nx',mb).onclick=()=>tracks.length&&play((idx+1)%tracks.length);
+    $('#vo',mb).oninput=e=>{LA.volume=+e.target.value};
+    $('#sk',mb).oninput=e=>{if(LA.duration)LA.currentTime=LA.duration*e.target.value/100};
+    drawQ();syncUI();viz();
+  }
+  function drawQ(){
+    const q=$('#ql',mb);if(!q)return;
+    q.innerHTML=tracks.length?tracks.map((x,i)=>`<div class="trk ${i===idx?'cur':''}" data-i="${i}"><span>${i+1}. ${esc(x.n)}</span></div>`).join(''):`<p class="muted">${t('noTracks')}</p>`;
+    q.querySelectorAll('.trk').forEach(e=>e.onclick=()=>play(+e.dataset.i));
+  }
+  function setupAnalyser(){
+    if(actx)return;
+    try{actx=new (window.AudioContext||window.webkitAudioContext)();analyser=actx.createAnalyser();analyser.fftSize=128;const src=actx.createMediaElementSource(LA);src.connect(analyser);analyser.connect(actx.destination)}catch(e){actx=null}
+  }
+  function play(i){
+    idx=i;RA.pause();setupAnalyser();if(actx&&actx.state==='suspended')actx.resume();
+    LA.src=tracks[i].u;LA.play();drawQ();syncUI();
+  }
+  function syncUI(){
+    const np=$('#np',mb),pp=$('#pp',mb);if(!np)return;
+    np.textContent=idx>=0?tracks[idx].n:'—';pp.textContent=LA.paused?'▶':'⏸';
+  }
+  LA.onplay=LA.onpause=syncUI;
+  LA.onended=()=>{if(tracks.length)play((idx+1)%tracks.length)};
+  LA.ontimeupdate=()=>{const s=$('#sk',mb);if(s&&LA.duration)s.value=LA.currentTime/LA.duration*100};
+  function viz(){
+    const cv=$('#vz',mb);if(!cv)return;const x=cv.getContext('2d');
+    (function loop(){
+      x.clearRect(0,0,320,90);
+      if(analyser){
+        const d=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(d);
+        const w=320/d.length;
+        d.forEach((v,i)=>{const h=v/255*88;x.fillStyle=i%2?'#D4AF57':'#BFC3C9';x.fillRect(i*w+1,90-h,w-2,h)});
+      }
+      raf=requestAnimationFrame(loop);
+    })();
+  }
+  function radio(){
+    mb.innerHTML=`<div class="inp"><input id="rq" placeholder="${esc(t('searchRadio'))}"><button class="btn gold" id="rg">${t('go')}</button></div>
+    <div class="row"><button class="btn" id="rt">${t('tz')}</button><button class="btn" id="rs2">⏹</button></div>
+    <p class="muted" id="rn" style="text-align:center">—</p><div id="rl"></div><p class="muted">${t('radioNote')}</p>`;
+    const list=$('#rl',mb);
+    async function load(url){
+      list.innerHTML=`<p class="muted">${t('loading')}</p>`;
+      try{
+        const r=await fetch(url);const d=(await r.json()).filter(s=>s.url_resolved&&s.url_resolved.startsWith('https'));
+        list.innerHTML=d.length?d.slice(0,25).map((s,i)=>`<div class="trk" data-u="${esc(s.url_resolved)}" data-n="${esc(s.name)}"><span>📻 ${esc(s.name)}</span><span class="muted">${esc(s.countrycode||'')}</span></div>`).join(''):`<p class="muted">${t('noRes')}</p>`;
+        list.querySelectorAll('.trk').forEach(e=>e.onclick=()=>{LA.pause();RA.src=e.dataset.u;RA.play().catch(()=>{});$('#rn',mb).textContent='▶ '+e.dataset.n;list.querySelectorAll('.trk').forEach(z=>z.classList.remove('cur'));e.classList.add('cur')});
+      }catch(e){list.innerHTML=`<p class="muted">⚠️ ${t('err')}: ${esc(e.message)}</p>`}
+    }
+    const base='https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=40';
+    $('#rg',mb).onclick=()=>{const q=$('#rq',mb).value.trim();if(q)load(base+'&name='+encodeURIComponent(q))};
+    $('#rq',mb).addEventListener('keydown',e=>{if(e.key==='Enter')$('#rg',mb).click()});
+    $('#rt',mb).onclick=()=>load(base+'&countrycode=TZ');
+    $('#rs2',mb).onclick=()=>{RA.pause();$('#rn',mb).textContent='—'};
+    load(base+'&countrycode=TZ');
+  }
+  show();
+  return()=>{cancelAnimationFrame(raf);LA.pause();RA.pause();LA.onplay=LA.onpause=LA.onended=LA.ontimeupdate=null};
+}
+
+applyLang();
+</script>
+</body>
+</html>
